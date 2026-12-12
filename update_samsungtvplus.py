@@ -10,10 +10,58 @@ PLAYLIST_FILE = "ASUS-playlist_FR-AR.m3u"
 BEGIN_MARKER = "# BEGIN SAMSUNG_TV_PLUS"
 END_MARKER = "# END SAMSUNG_TV_PLUS"
 
-# Laissez vide [] pour inclure toutes les chaînes Samsung TV Plus,
-# ou indiquez les noms / mots-clés (en minuscules) des chaînes à garder,
-# exemple : ["bfm", "tf1", "action"]
-SELECTED_CHANNELS: list[str] = []
+# Liste exacte des 46 chaînes Samsung à conserver
+SELECTED_CHANNELS: set[str] = {
+    name.strip().lower()
+    for name in [
+        "BBC Earth",
+        "Faites entrer l'accusé",
+        "L'effet papillon",
+        "La Vie",
+        "Adrenaline Spica Life",
+        "Terra Mater Wild",
+        "100% Docs Crime",
+        "Au coeur du danger",
+        "BFM Grands Reportages",
+        "Bons Plans et Arnaques",
+        "Brut",
+        "C'est pas sorcier",
+        "Cap Terre",
+        "Crime - Rakuten TV",
+        "Crimes Enquêtes Faits Divers",
+        "Cuisine Ouverte",
+        "Destination Nature",
+        "Docs & enquêtes by Society+",
+        "Enquêtes de Choc",
+        "Epicurieux avec Jamy",
+        "Homicide",
+        "IntoCrime",
+        "Invitation au voyage",
+        "J'irai dormir chez vous",
+        "Juste Pour Rire",
+        "La Maison France 5",
+        "Les secrets de nos régions",
+        "Mayday: Catastrophe Aérienne",
+        "Mission Intervention",
+        "NatureTime",
+        "River Monsters",
+        "RMC alerte secours",
+        "RMC Découverte",
+        "RMC Life",
+        "RMC MECANIC",
+        "RMC MYSTERE",
+        "RMC Story",
+        "RMC TALK INFO",
+        "RMC Wow",
+        "Tech & Co",
+        "Top Gear",
+        "TV5 Monde Voyage",
+        "TV5 MONDE+ Chefs",
+        "Un Village Français",
+        "Voyages & Saveurs",
+        "Ça Chauffe en Cuisine",
+    ]
+}
 
 
 def download_playlist(url: str) -> str:
@@ -34,6 +82,7 @@ def extract_entries(m3u_content: str) -> list[str]:
         line = lines[index]
         if line.startswith("#EXTINF"):
             extinf = line
+            channel_name = extinf.split(",", 1)[-1].strip().lower()
             props: list[str] = []
             cursor = index + 1
 
@@ -49,9 +98,7 @@ def extract_entries(m3u_content: str) -> list[str]:
                 stream_url = lines[cursor]
                 entry_block = "\n".join([extinf, *props, stream_url])
 
-                if not SELECTED_CHANNELS or any(
-                    keyword in extinf.lower() for keyword in SELECTED_CHANNELS
-                ):
+                if channel_name in SELECTED_CHANNELS:
                     entries.append(entry_block)
 
                 index = cursor
@@ -93,7 +140,7 @@ def main() -> None:
 
     entries = extract_entries(raw_content)
     if not entries:
-        raise ValueError("Aucune chaîne trouvée dans la source Samsung.")
+        raise ValueError("Aucune des chaînes sélectionnées n'a été trouvée.")
 
     replace_samsung_block(PLAYLIST_FILE, entries)
     print(f"{len(entries)} chaîne(s) Samsung mise(s) à jour dans {PLAYLIST_FILE}.")
