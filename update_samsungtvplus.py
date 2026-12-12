@@ -9,8 +9,8 @@ PLAYLIST_FILE = "ASUS-playlist_FR-AR.m3u"
 
 BEGIN_MARKER = "# BEGIN SAMSUNG_TV_PLUS"
 END_MARKER = "# END SAMSUNG_TV_PLUS"
+CUSTOM_GROUP = "Doc+"
 
-# Liste exacte des 46 chaînes Samsung à conserver
 SELECTED_CHANNELS: set[str] = {
     name.strip().lower()
     for name in [
@@ -64,6 +64,16 @@ SELECTED_CHANNELS: set[str] = {
 }
 
 
+def set_group_title(extinf_line: str, group_name: str) -> str:
+    """Remplace ou ajoute group-title="..." dans la ligne #EXTINF."""
+    if re.search(r'group-title="[^"]*"', extinf_line):
+        return re.sub(r'group-title="[^"]*"', f'group-title="{group_name}"', extinf_line, count=1)
+    if "," in extinf_line:
+        meta, title = extinf_line.split(",", 1)
+        return f'{meta} group-title="{group_name}",{title}'
+    return extinf_line
+
+
 def download_playlist(url: str) -> str:
     request = urllib.request.Request(
         url,
@@ -81,7 +91,7 @@ def extract_entries(m3u_content: str) -> list[str]:
     while index < len(lines):
         line = lines[index]
         if line.startswith("#EXTINF"):
-            extinf = line
+            extinf = set_group_title(line, CUSTOM_GROUP)
             channel_name = extinf.split(",", 1)[-1].strip().lower()
             props: list[str] = []
             cursor = index + 1
@@ -143,7 +153,7 @@ def main() -> None:
         raise ValueError("Aucune des chaînes sélectionnées n'a été trouvée.")
 
     replace_samsung_block(PLAYLIST_FILE, entries)
-    print(f"{len(entries)} chaîne(s) Samsung mise(s) à jour dans {PLAYLIST_FILE}.")
+    print(f"{len(entries)} chaîne(s) Samsung mise(s) à jour avec group-title=\"{CUSTOM_GROUP}\".")
 
 
 if __name__ == "__main__":
