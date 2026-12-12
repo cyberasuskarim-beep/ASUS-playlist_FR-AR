@@ -2,12 +2,12 @@ import os
 import subprocess
 from datetime import datetime, timezone, timedelta
 
-# SEULE la playlist principale est présente ici pour masquer les sources dans le tableau
 PLAYLISTS = [
     ("Playlist Principale (FR / AR)", "ASUS-playlist_FR-AR.m3u")
 ]
 
 README_FILE = "README.md"
+
 
 def count_channels(filepath):
     """Compte le nombre de balises #EXTINF dans un fichier M3U."""
@@ -20,33 +20,48 @@ def count_channels(filepath):
                 count += 1
     return count
 
+
+def get_active_channel_names(filepath):
+    """Récupère l'ensemble des noms de chaînes actuellement présents dans le M3U."""
+    names = set()
+    if not os.path.exists(filepath):
+        return names
+    with open(filepath, "r", encoding="utf-8") as f:
+        for line in f:
+            stripped = line.strip()
+            if stripped.startswith("#EXTINF:") and "," in stripped:
+                names.add(stripped.split(",")[-1].strip())
+    return names
+
+
 def get_recent_changes():
-    """Extrait les noms des chaînes modifiées via git diff si disponible."""
+    """Extrait uniquement les chaînes ajoutées/modifiées et toujours actives."""
     try:
         result = subprocess.run(
-            ["git", "diff", "-U1", "*.m3u"],
+            ["git", "diff", "-U1", "ASUS-playlist_FR-AR.m3u"],
             capture_output=True,
             text=True,
-            encoding="utf-8"
+            encoding="utf-8",
         )
         if not result.stdout:
             return []
-        
+
+        active_channels = get_active_channel_names("ASUS-playlist_FR-AR.m3u")
         changed_channels = []
-        lines = result.stdout.splitlines()
-        for line in lines:
-            if line.startswith("-#EXTINF:") or line.startswith("+#EXTINF:"):
-                parts = line.split(",")
-                if len(parts) > 1:
-                    channel_name = parts[-1].strip()
-                    if channel_name not in changed_channels:
-                        changed_channels.append(channel_name)
+
+        for line in result.stdout.splitlines():
+            # On ignore '-' (chaînes supprimées) et on ne garde que '+'
+            if line.startswith("+#EXTINF:") and "," in line:
+                channel_name = line.split(",")[-1].strip()
+                if channel_name in active_channels and channel_name not in changed_channels:
+                    changed_channels.append(channel_name)
+
         return changed_channels[:15]
     except Exception:
         return []
 
+
 def generate_readme():
-    # Heure locale d'Algérie (UTC+1)
     tz_dz = timezone(timedelta(hours=1))
     now = datetime.now(tz_dz).strftime("%d/%m/%Y à %H:%M")
 
@@ -61,9 +76,8 @@ def generate_readme():
         "",
         "## 📋 État des listes",
         "",
-        # Tableau épuré : sans la colonne Accès et sans les lignes sources
         "| Playlist | Fichier | Chaînes actives |",
-        "| :--- | :--- | :---: |"
+        "| :--- | :--- | :---: |",
     ]
 
     for label, filename in PLAYLISTS:
@@ -71,11 +85,10 @@ def generate_readme():
         if count is not None:
             lines.append(f"| {label} | `{filename}` | **{count}** |")
 
-    # Encadré des modifications récentes
     lines.extend([
         "",
         "## 🔄 Dernières chaînes actualisées",
-        ""
+        "",
     ])
 
     if changes:
@@ -91,13 +104,14 @@ def generate_readme():
     lines.extend([
         "",
         "---",
-        "*Les flux sont mis à jour toutes les 6 heures via GitHub Actions sans altérer l'ordre ni les groupes personnalisés.*"
+        "*Les flux sont mis à jour toutes les 6 heures via GitHub Actions sans altérer l'ordre ni les groupes personnalisés.*",
     ])
 
     with open(README_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
     print(f"Succès : {README_FILE} mis à jour avec le design épuré le {now}.")
+
 
 if __name__ == "__main__":
     generate_readme()
