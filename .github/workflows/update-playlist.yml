@@ -29,6 +29,9 @@ jobs:
       - name: Exécuter IPTV-org
         run: python update_iptvorg.py
 
+      - name: Exécuter Samsung TV Plus
+        run: python update_samsungtvplus.py
+
       - name: Mettre à jour le README
         run: python update_readme.py
 
