@@ -671,7 +671,7 @@ http://185.9.2.18/chid_347/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/VEb631f.png" tvg-id="TV2.dz@SD" group-title="Algerian TV",TV2
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/canal_algerie/live.livx/playlist.m3u8
 
-#EXTINF:-1 tvg-logo="https://i.imgur.com/C0s1I8w.png" tvg-id="ElHayatTV.dz@SD",El Hayat TV (1080p)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/C0s1I8w.png" tvg-id="ElHayatTV.dz@SD", group-title="Algerian TV"El Hayat TV (1080p)
 http://edge01.cdn.omxx.net/live/ar/dz/xx/el_hayat_algerie/index.m3u8
 
 #EXTINF:-1 tvg-logo="https://i.imgur.com/33rf7KV.png" tvg-id="EchoroukTV.dz@SD" group-title="Algerian TV",Echorouk TV (1080p)
