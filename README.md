@@ -2,7 +2,7 @@
 
 Dépôt personnel de playlists IPTV maintenu et actualisé automatiquement.
 
-🕒 **Dernière vérification automatique :** `15/12/2026 à 14:48 (UTC+1)`
+🕒 **Dernière vérification automatique :** `16/12/2026 à 09:26 (UTC+1)`
 
 ## 📋 État des listes
 
@@ -12,8 +12,10 @@ Dépôt personnel de playlists IPTV maintenu et actualisé automatiquement.
 
 ## 🔄 Dernières chaînes actualisées
 
-> [!TIP]
-> Aucun changement de flux détecté lors de cette dernière vérification (toutes les URLs étaient déjà à jour).
+> [!NOTE]
+> Les flux des chaînes suivantes ont été mis à jour lors de la dernière synchronisation :
+>
+> - 🟢 `Les secrets de nos régions`
 
 ---
 *Les flux sont mis à jour toutes les 6 heures via GitHub Actions sans altérer l'ordre ni les groupes personnalisés.*
