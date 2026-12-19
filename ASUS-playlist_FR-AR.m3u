@@ -649,6 +649,21 @@ https://jmp2.uk/stvp-FR3600005C7
 #EXTINF:-1 channel-id="FR34000032F" tvg-id="FR34000032F" tvg-chno="4519" tvg-name="Ça Chauffe en Cuisine" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR34000032F_20261013T053923SQUARE.png" group-title="Doc+",Ça Chauffe en Cuisine
 https://jmp2.uk/stvp-FR34000032F
 # END SAMSUNG_TV_PLUS
+
+#EXTINF:-1 tvg-id="" group-title="Doc+",NATIONAL GEOGRAPHIC
+#EXTVLCOPT:http-referrer=https://www.stream4free.tv/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+https://iptv-resolver.cyberasuskarim.workers.dev/stream/national-geographic.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Doc+",L' Univers et ses Mystères
+#EXTVLCOPT:http-referrer=https://www.stream4free.tv/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+https://iptv-resolver.cyberasuskarim.workers.dev/stream/l-univers-et-ses-mysteres.m3u8
+
+#EXTINF:-1 tvg-id="" group-title="Doc+",La chaine Nature
+#EXTVLCOPT:http-referrer=https://www.stream4free.tv/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+https://iptv-resolver.cyberasuskarim.workers.dev/stream/nature-hd.m3u8
 ==========================================================================Algerian TV=============================================================================
 #EXTINF:-1 tvg-logo="https://i.imgur.com/vyVEXYL.png" tvg-id="AL24News.dz@SD" group-title="Algerian TV",AL24 News
 https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8
