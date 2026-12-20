@@ -2,7 +2,7 @@
 
 Dépôt personnel de playlists IPTV maintenu et actualisé automatiquement.
 
-🕒 **Dernière vérification automatique :** `19/12/2026 à 22:06 (UTC+1)`
+🕒 **Dernière vérification automatique :** `20/12/2026 à 05:37 (UTC+1)`
 
 ## 📋 État des listes
 
