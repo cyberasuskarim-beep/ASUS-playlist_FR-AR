@@ -2,13 +2,13 @@
 
 Dépôt personnel de playlists IPTV maintenu et actualisé automatiquement.
 
-🕒 **Dernière vérification automatique :** `20/12/2026 à 12:54 (UTC+1)`
+🕒 **Dernière vérification automatique :** `20/12/2026 à 18:06 (UTC+1)`
 
 ## 📋 État des listes
 
 | Playlist | Fichier | Chaînes actives |
 | :--- | :--- | :---: |
-| Playlist Principale (FR / AR) | `ASUS-playlist_FR-AR.m3u` | **327** |
+| Playlist Principale (FR / AR) | `ASUS-playlist_FR-AR.m3u` | **329** |
 
 ## 🔄 Dernières chaînes actualisées
 
